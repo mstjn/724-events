@@ -21,7 +21,7 @@ const Select = ({
     setCollapsed(true);
   };
   return (
-    <div className={`SelectContainer ${type}`} data-testid='select-testid'>
+    <div className={`SelectContainer ${type}`} data-testid='select-testid' data-cy={`select-${name}`}>
       {label && <div className='label'>{label}</div>}
       <div className='Select'>
         <ul>

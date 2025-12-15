@@ -30,6 +30,11 @@ export const DataProvider = ({ children }) => {
     if (data) return;
     getData();
   });
+
+   const last =
+    data?.events
+      ?.slice()
+      .sort((a, b) => new Date(b.date) - new Date(a.date))[0] ?? null;
   
   return (
     <DataContext.Provider
@@ -37,6 +42,7 @@ export const DataProvider = ({ children }) => {
       value={{
         data,
         error,
+        last
       }}
     >
       {children}
